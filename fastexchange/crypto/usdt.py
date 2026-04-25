@@ -11,8 +11,4 @@ class Trc20Gateway:
         self.base_url = "https://apilist.tronscanapi.com/api/token_trc20"
 
     async def check_transaction(self, wallet: str) -> Transfers:
-        resp = await self.client.get(
-            f"{self.base_url}/transfers?limit=50&start=0&sort=-timestamp&count=true&relatedAddress={wallet}",
-        )
-        with validate_response(resp, 200):
-            return Transfers.model_validate(resp.json())
+        pass

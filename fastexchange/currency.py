@@ -29,14 +29,11 @@ class BaseCurrency(BaseModel, Generic[CT], ABC):
     """Currency value"""
 
     def convert_to(self, other_currency: OtherCT, rate: Decimal) -> "BaseCurrency[OtherCT]":
-        return AnyCurrency.validate_python(
-            {"c_type": other_currency, "val": self.val * rate}  # type: ignore
-        )
+        pass
 
     def check_if_self(self, other: "BaseCurrency[CT]"):
         # type system avoid this state, but still ehh
-        if self.c_type != other.c_type:
-            raise CantCompareException(f"Cannot do action {self.c_type} with {other.c_type}")
+        pass
 
     def __eq__(self, other: "BaseCurrency[CT]") -> bool:
         self.check_if_self(other)

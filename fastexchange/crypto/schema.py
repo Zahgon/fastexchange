@@ -69,12 +69,10 @@ class TokenTransfer(BaseModel):
 
     def to_usd(self, current_rate: Decimal = Decimal(1)) -> USDCurrency:
         """We assume that 1 usdt == 1 usd, but in case this wasn't true, this method should get the current rate"""
-        token = self.to_token()
-        return USDCurrency(val=token.val / current_rate)
+        pass
 
     def to_token(self) -> UsdtTrcToken:
-        val = self.quant / 1000000
-        return UsdtTrcToken(val=val)
+        pass
 
 
 class Transfers(BaseModel):

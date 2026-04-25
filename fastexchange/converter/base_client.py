@@ -18,7 +18,7 @@ class BaseConverter(ABC):
         self.client = client or get_client()
 
     def is_supported(self, from_: type[DiscriminatedCurrency], to: type[ToCurrency]) -> bool:
-        return FromToExchange(from_=from_, to=to) in self.mapping
+        pass
 
     @abstractmethod
     async def exchange(self, _from: DiscriminatedCurrency, to: type[ToCurrency]) -> ToCurrency: ...

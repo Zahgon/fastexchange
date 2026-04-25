@@ -15,7 +15,7 @@ class StrEnum(str, Enum):
         Uses the name as the automatic value, rather than an integer
         See https://docs.python.org/3/library/enum.html#using-automatic-values for reference
         """
-        return name
+        pass
 
     def __str__(self) -> str:
         return str(self.value)

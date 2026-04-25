@@ -54,7 +54,7 @@ class BaseClient:
         self._client.cookies = NullCookieJar()
 
     async def send(self, *args, **kwargs) -> Response:
-        return await self._client.send(*args, **kwargs)
+        pass
 
     async def __aenter__(self) -> Self:
         await self._client.__aenter__()
@@ -64,7 +64,7 @@ class BaseClient:
         await self._client.__aexit__(*args, **kwargs)
 
     async def aclose(self) -> None:
-        await self._client.aclose()
+        pass
 
     def build_request(
         self,
@@ -81,24 +81,7 @@ class BaseClient:
         timeout: typing.Union[TimeoutTypes, UseClientDefault] = USE_CLIENT_DEFAULT,
         extensions: typing.Optional[RequestExtensions] = None,
     ) -> Request:
-        extensions = {} if extensions is None else extensions
-        if "timeout" not in extensions:
-            timeout = (
-                self._client.timeout if isinstance(timeout, UseClientDefault) else Timeout(timeout)
-            )
-            extensions = dict(**extensions, timeout=timeout.as_dict())
-        return Request(
-            method,
-            url,
-            content=content,
-            data=data,
-            files=files,
-            json=json,
-            params=params,
-            headers=headers,
-            cookies=cookies,
-            extensions=extensions,
-        )
+        pass
 
     async def request(
         self,
@@ -117,20 +100,7 @@ class BaseClient:
         timeout: typing.Union[TimeoutTypes, UseClientDefault] = USE_CLIENT_DEFAULT,
         extensions: typing.Optional[RequestExtensions] = None,
     ) -> Response:
-        request = self.build_request(
-            method=method,
-            url=url,
-            content=content,
-            data=data,
-            files=files,
-            json=json,
-            params=params,
-            headers=headers,
-            cookies=cookies,
-            timeout=timeout,
-            extensions=extensions,
-        )
-        return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+        pass
 
     async def get(
         self,
@@ -144,17 +114,7 @@ class BaseClient:
         timeout: typing.Union[TimeoutTypes, UseClientDefault] = USE_CLIENT_DEFAULT,
         extensions: typing.Optional[RequestExtensions] = None,
     ) -> Response:
-        return await self.request(
-            "GET",
-            url,
-            params=params,
-            headers=headers,
-            cookies=cookies,
-            auth=auth,
-            follow_redirects=follow_redirects,
-            timeout=timeout,
-            extensions=extensions,
-        )
+        pass
 
     async def post(
         self,
@@ -172,21 +132,7 @@ class BaseClient:
         timeout: typing.Union[TimeoutTypes, UseClientDefault] = USE_CLIENT_DEFAULT,
         extensions: typing.Optional[RequestExtensions] = None,
     ) -> Response:
-        return await self.request(
-            "POST",
-            url,
-            content=content,
-            data=data,
-            files=files,
-            json=json,
-            params=params,
-            headers=headers,
-            cookies=cookies,
-            auth=auth,
-            follow_redirects=follow_redirects,
-            timeout=timeout,
-            extensions=extensions,
-        )
+        pass
 
     async def put(
         self,
@@ -208,21 +154,7 @@ class BaseClient:
         Send a `PUT` request.
         **Parameters**: See `httpx.request`.
         """
-        return await self.request(
-            "PUT",
-            url,
-            content=content,
-            data=data,
-            files=files,
-            json=json,
-            params=params,
-            headers=headers,
-            cookies=cookies,
-            auth=auth,
-            follow_redirects=follow_redirects,
-            timeout=timeout,
-            extensions=extensions,
-        )
+        pass
 
     async def patch(
         self,
@@ -240,21 +172,7 @@ class BaseClient:
         timeout: typing.Union[TimeoutTypes, UseClientDefault] = USE_CLIENT_DEFAULT,
         extensions: typing.Optional[RequestExtensions] = None,
     ) -> Response:
-        return await self.request(
-            "PATCH",
-            url,
-            content=content,
-            data=data,
-            files=files,
-            json=json,
-            params=params,
-            headers=headers,
-            cookies=cookies,
-            auth=auth,
-            follow_redirects=follow_redirects,
-            timeout=timeout,
-            extensions=extensions,
-        )
+        pass
 
     async def delete(
         self,
@@ -272,17 +190,7 @@ class BaseClient:
         Send a `DELETE` request.
         **Parameters**: See `httpx.request`.
         """
-        return await self.request(
-            "DELETE",
-            url,
-            params=params,
-            headers=headers,
-            cookies=cookies,
-            auth=auth,
-            follow_redirects=follow_redirects,
-            timeout=timeout,
-            extensions=extensions,
-        )
+        pass
 
     async def options(
         self,
@@ -300,17 +208,7 @@ class BaseClient:
         Send an `OPTIONS` request.
         **Parameters**: See `httpx.request`.
         """
-        return await self.request(
-            "OPTIONS",
-            url,
-            params=params,
-            headers=headers,
-            cookies=cookies,
-            auth=auth,
-            follow_redirects=follow_redirects,
-            timeout=timeout,
-            extensions=extensions,
-        )
+        pass
 
     async def head(
         self,
@@ -328,17 +226,7 @@ class BaseClient:
         Send a `HEAD` request.
         **Parameters**: See `httpx.request`.
         """
-        return await self.request(
-            "HEAD",
-            url,
-            params=params,
-            headers=headers,
-            cookies=cookies,
-            auth=auth,
-            follow_redirects=follow_redirects,
-            timeout=timeout,
-            extensions=extensions,
-        )
+        pass
 
 
 @contextmanager
